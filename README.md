@@ -6,9 +6,6 @@
 
 **End-user documentation for GEOnBI**, the collaborative web GIS for creating, styling, exploring and sharing maps in 2D and 3D.
 
-[![Deploy](https://github.com/GEOnBI-Dev/userdocs/actions/workflows/deploy.yml/badge.svg)](https://github.com/GEOnBI-Dev/userdocs/actions/workflows/deploy.yml)
-[![Built with Docusaurus](https://img.shields.io/badge/built%20with-Docusaurus-3ECC5F?logo=docusaurus&logoColor=white)](https://docusaurus.io/)
-
 [**📖 Read the guide**](https://geonbi-dev.github.io/userdocs/) ·
 [Developer Portal](https://geonbi-dev.github.io/developerdocs/) ·
 [Report an issue](https://github.com/GEOnBI-Dev/userdocs/issues)
@@ -17,71 +14,57 @@
 
 ---
 
-## What's inside
+## About GEOnBI
 
-| Section | Pages |
-|---|---|
-| 🚀 **Getting started** | [Sign in & account access](docs/getting-started/sign-in.md) · [Accepting an invitation](docs/getting-started/invitations.md) · [Dashboard tour](docs/getting-started/dashboard-tour.md) |
-| 🗂️ **Organizing your work** | [Projects](docs/organizing/projects.md) · [Workspaces](docs/organizing/workspaces.md) · [Maps](docs/organizing/maps.md) |
-| 🗺️ **Map editor** | [Overview](docs/map-editor/overview.md) · [Uploading data](docs/map-editor/uploading-data.md) · [Georeferencing](docs/map-editor/georeferencing.md) · [External sources](docs/map-editor/external-sources.md) · [Styling & legend](docs/map-editor/styling-and-legend.md) · [Annotations](docs/map-editor/annotations.md) · [Measuring & comments](docs/map-editor/measure-and-comments.md) · [Attribute data](docs/map-editor/attribute-data.md) · [Undo, redo & history](docs/map-editor/undo-redo.md) · [Basemaps](docs/map-editor/basemaps.md) · [3D & point clouds](docs/map-editor/3d-and-point-clouds.md) · [360° panoramas](docs/map-editor/panoramas-360.md) |
-| 👥 **Collaboration & sharing** | [Real-time collaboration](docs/sharing/collaboration.md) · [Map access & roles](docs/sharing/map-access.md) · [Share links](docs/sharing/share-links.md) · [Embedding](docs/sharing/embedding.md) |
-| 👤 **Your account** | [Profile](docs/account/profile.md) · [Notifications](docs/account/notifications.md) |
-| 🏢 **Administration** | [Organization settings](docs/admin/tenant-settings.md) · [Members & invitations](docs/admin/members-and-invitations.md) · [Departments](docs/admin/departments.md) · [API keys](docs/admin/api-keys.md) |
-| ❓ | [FAQ](docs/faq.md) |
+GEOnBI lets you upload spatial data, connect to existing map services, style and annotate layers, view them in 2D and 3D, and share the result with your team, the public, or another website.
 
-## Project structure
+Work is organized in four levels. Access granted at one level carries down to everything below it.
 
-```
-docs/                 Markdown pages (one folder per sidebar section)
-src/pages/index.tsx   Landing page (hero + feature cards)
-src/css/custom.css    Brand colors
-static/img/           Logo, favicon and screenshots
-sidebars.ts           Sidebar order
-docusaurus.config.ts  Site config (URL, navbar, footer, search)
-.github/workflows/    ci.yml (PR build check) · deploy.yml (GitHub Pages)
+```text
+Organization (tenant)
+└── Project
+    └── Workspace
+        └── Map ── layers, annotations, legend, 3D views
 ```
 
-## Local development
+- **Organization**: your company or team's space, with its own members, branding and settings.
+- **Project**: groups related work, such as a client or a programme.
+- **Workspace**: sits inside a project and holds maps and their data sources.
+- **Map**: what you edit and share.
 
-Requires Node 20+.
+## What the guide covers
 
-```bash
-npm ci
-npm start        # dev server with hot reload at http://localhost:3000/userdocs/
-npm run build    # production build into build/ (fails on broken links)
-npm run serve    # serve the production build locally
-```
+### 🚀 Getting started
+How to [sign in](docs/getting-started/sign-in.md), [accept an invitation](docs/getting-started/invitations.md) to an organization, and find your way around the [dashboard](docs/getting-started/dashboard-tour.md).
 
-Search (`@easyops-cn/docusaurus-search-local`) only indexes the production build, so use `build` + `serve` to try it.
+### 🗂️ Organizing your work
+Creating and managing [projects](docs/organizing/projects.md), [workspaces](docs/organizing/workspaces.md) and [maps](docs/organizing/maps.md).
 
-## Writing docs
+### 🗺️ Map editor
+Everything you do inside a map:
+- **Bring in data**: [upload files](docs/map-editor/uploading-data.md), [georeference images](docs/map-editor/georeferencing.md), or connect [external sources](docs/map-editor/external-sources.md) such as WMS and WFS.
+- **Make it readable**: [style layers and build the legend](docs/map-editor/styling-and-legend.md), choose a [basemap](docs/map-editor/basemaps.md), and add [annotations](docs/map-editor/annotations.md).
+- **Explore and analyze**: [measure distances and areas, and leave comments](docs/map-editor/measure-and-comments.md), browse and edit [attribute data](docs/map-editor/attribute-data.md).
+- **Go beyond 2D**: view [3D scenes and point clouds](docs/map-editor/3d-and-point-clouds.md) and [360° panoramas](docs/map-editor/panoramas-360.md).
+- **Stay safe**: [undo, redo and version history](docs/map-editor/undo-redo.md).
 
-- Pages live in `docs/` as Markdown/MDX. The sidebar order is set in `sidebars.ts`.
-- To add a page, create `docs/<section>/<page>.md` with `title` front matter and add its id (`<section>/<page>`) to `sidebars.ts`.
-- Link to other pages with relative `.md` paths (`../map-editor/annotations.md`) so the build can check them.
-- Use admonitions (`:::tip`, `:::warning`, …) for callouts.
+### 👥 Collaboration & sharing
+Editing a map [together in real time](docs/sharing/collaboration.md), controlling who can see or edit it with [roles](docs/sharing/map-access.md), sending [share links](docs/sharing/share-links.md), and [embedding](docs/sharing/embedding.md) a map in another website.
 
-## Deploying (GitHub Pages)
+### 👤 Your account
+Updating your [profile](docs/account/profile.md) and choosing which [notifications](docs/account/notifications.md) you receive.
 
-`.github/workflows/deploy.yml` builds and deploys on every push to `main`. You can also run it manually from the Actions tab.
+### 🏢 Administration
+For organization admins: [organization settings and branding](docs/admin/tenant-settings.md), [members and invitations](docs/admin/members-and-invitations.md), [departments](docs/admin/departments.md), and [API keys](docs/admin/api-keys.md).
 
-One-time setup after creating the GitHub repo:
+### ❓ [FAQ](docs/faq.md)
+Answers to common questions.
 
-1. Push this repo to `GEOnBI-Dev/userdocs`.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Push to `main` (or run the workflow). The site URL appears in the workflow summary.
+## Where to start
 
-PRs run `.github/workflows/ci.yml` (build + typecheck).
+1. [Sign in](docs/getting-started/sign-in.md), or [accept an invitation](docs/getting-started/invitations.md).
+2. Take the [dashboard tour](docs/getting-started/dashboard-tour.md).
+3. [Create a map](docs/organizing/maps.md) and [upload data](docs/map-editor/uploading-data.md).
+4. [Share it](docs/sharing/map-access.md).
 
-**Changing the org, repo name, or using a custom domain:** edit `organizationName` / `projectName` at the top of `docusaurus.config.ts`. For a custom domain, set `url` to the domain, set `baseUrl` to `/`, and add `static/CNAME` containing the domain.
-
-**Private repos:** GitHub Pages on a private repo needs a paid plan (Team/Enterprise). The published site is still **public** unless the org is on Enterprise Cloud with private Pages enabled.
-
-## Content conventions
-
-- Write for end users: describe what to click, using the exact UI labels in **bold**.
-- Screenshots go in `static/img/<section>/` and are referenced as `![alt](/img/<section>/file.png)`. Pages mark missing screenshots with `{/* TODO: screenshot … */}`. Find them with `grep -rn "TODO" docs`.
-- MDX does not allow HTML comments (`<!-- -->`). Use `{/* … */}` instead.
-- Developer topics (API keys, SDK, embed internals) belong in the [Developer Portal](https://github.com/GEOnBI-Dev/developerdocs). Link to it rather than duplicating content.
-# userdocs
-# userdocs
+> Building with code? Embedding, the SDK and API usage are covered in the [GEOnBI Developer Portal](https://geonbi-dev.github.io/developerdocs/).
