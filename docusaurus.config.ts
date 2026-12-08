@@ -1,3 +1,4 @@
+import {pbkdf2Sync} from 'node:crypto';
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
@@ -8,6 +9,21 @@ const organizationName = 'GEOnBI-Dev';
 const projectName = 'userdocs';
 const pagesHost = `https://${organizationName.toLowerCase()}.github.io`;
 const devPortalUrl = `${pagesHost}/developerdocs/`;
+
+// Login gate. DOCS_AUTH_USERNAME / DOCS_AUTH_PASSWORD come from repo secrets at build time.
+// Only a PBKDF2 hash goes into the bundle, never the credentials. Unset = no gate (local dev).
+const authUser = process.env.DOCS_AUTH_USERNAME;
+const authPass = process.env.DOCS_AUTH_PASSWORD;
+const authSalt = 'geonbi-userdocs';
+const authIterations = 210_000;
+const docsAuth =
+  authUser && authPass
+    ? {
+        salt: authSalt,
+        iterations: authIterations,
+        hash: pbkdf2Sync(`${authUser}:${authPass}`, authSalt, authIterations, 32, 'sha256').toString('hex'),
+      }
+    : null;
 
 const config: Config = {
   title: 'GEOnBI User Guide',
@@ -23,6 +39,8 @@ const config: Config = {
   organizationName,
   projectName,
   trailingSlash: false,
+  noIndex: docsAuth !== null,
+  customFields: {docsAuth},
 
   onBrokenLinks: 'throw',
   markdown: {
